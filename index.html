@@ -8,8 +8,12 @@
 <main class="panel">
   <header>
     <h1>网页转漫画</h1>
-    <button id="settings" class="secondary" type="button">配置台</button>
+    <div class="panel-actions">
+      <button id="history-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="history">历史</button>
+      <button id="settings" class="secondary" type="button">配置台</button>
+    </div>
   </header>
+  <section id="generator">
   <p id="notice"></p>
   <button id="run" class="primary" type="button" disabled>生成当前网页的漫画</button>
   <button id="run-selection" class="secondary" type="button" disabled>用选中文字生成</button>
@@ -18,6 +22,11 @@
   <p id="status" role="status"></p>
   <p id="timing"></p>
   <div id="images"></div>
+  </section>
+  <section id="history" hidden aria-label="生成历史">
+    <p id="history-status" role="status"></p>
+    <div id="history-items"></div>
+  </section>
 </main>
 <dialog id="viewer" aria-label="漫画预览">
   <header>

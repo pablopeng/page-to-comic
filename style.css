@@ -48,3 +48,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .panel #run-selection { width: 100%; margin-top: 8px; }
 #test-text-status:empty { display: none; }
+
+.panel-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+#history-items article { border-top: 1px solid GrayText; padding-block: 8px; }
+#history-items article > button { margin-left: 8px; }
