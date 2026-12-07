@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "网页转漫画",
+  "version": "0.4.2",
+  "description": "用自己的文字和图像模型，把当前网页整理成漫画。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "把当前网页变成漫画"
+  },
+  "options_page": "settings.html",
+  "minimum_chrome_version": "116",
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none';"
+  }
+}

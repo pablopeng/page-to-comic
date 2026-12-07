@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配置台 · 网页转漫画</title>
+<link rel="stylesheet" href="style.css">
+<main class="settings">
+  <h1>配置台</h1>
+  <p class="hint">从模型服务商的控制台或调用示例复制以下三项。两阶段可以使用不同的服务。</p>
+  <form id="config">
+    <fieldset aria-describedby="text-protocol">
+      <legend>第一阶段 · 理解网页</legend>
+      <p class="hint" id="text-protocol">读取网页正文，提炼重点并写成漫画分镜。需要支持 Chat Completions。</p>
+      <label>API 基础地址 <span class="field-hint">填写 HTTPS 基础地址，保留版本路径。</span><input id="text-base" type="url" placeholder="https://api.example.com/v1" required></label>
+      <label>模型 ID <span class="field-hint">复制调用示例中 model 的值。</span><input id="text-model" required></label>
+      <label>API 密钥 <span class="field-hint">用于验证调用权限，保存在此浏览器。</span><input id="text-key" type="password" autocomplete="off" required></label>
+      <details id="text-advanced" hidden>
+        <summary>高级选项</summary>
+        <label class="check"><input id="text-disable-thinking" type="checkbox" aria-describedby="thinking-hint">关闭深度思考</label>
+        <p class="hint" id="thinking-hint">缩短第一阶段的等待时间，复杂文章的分镜可能更简略。</p>
+      </details>
+      <button id="test-text" type="button">测试文字模型</button>
+      <p class="hint">发送一条简短测试消息，可能产生少量 API 费用。</p>
+      <p id="test-text-status" role="status"></p>
+    </fieldset>
+    <fieldset aria-describedby="image-protocol">
+      <legend>第二阶段 · 生成图片</legend>
+      <p class="hint" id="image-protocol">根据分镜生成漫画。需要支持 Images Generations。</p>
+      <label>API 基础地址 <span class="field-hint">填写 HTTPS 基础地址，保留版本路径。</span><input id="image-base" type="url" placeholder="https://api.example.com/v1" required></label>
+      <label>模型 ID <span class="field-hint">复制调用示例中 model 的值。</span><input id="image-model" required></label>
+      <label>API 密钥 <span class="field-hint">用于验证调用权限，保存在此浏览器。</span><input id="image-key" type="password" autocomplete="off" required></label>
+      <details>
+        <summary>高级选项</summary>
+        <label class="check"><input id="image-group" type="checkbox">允许模型一次生成多张漫画</label>
+        <p class="hint">需要模型支持组图，生成多张可能增加费用。</p>
+        <div id="inline-option" hidden>
+          <label class="check"><input id="image-inline" type="checkbox">随响应接收图片</label>
+          <p class="hint">适合图片链接加载较慢时尝试。</p>
+        </div>
+      </details>
+    </fieldset>
+    <button class="primary" type="submit">保存配置</button>
+    <button id="clear" class="secondary" type="button">清除配置</button>
+    <p id="config-status" role="status"></p>
+  </form>
+</main>
+<script type="module" src="settings.mjs"></script>
+</html>

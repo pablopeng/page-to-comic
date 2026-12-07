@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>网页转漫画</title>
+<link rel="stylesheet" href="style.css">
+<main class="panel">
+  <header>
+    <h1>网页转漫画</h1>
+    <button id="settings" class="secondary" type="button">配置台</button>
+  </header>
+  <p id="notice"></p>
+  <button id="run" class="primary" type="button" disabled>生成当前网页的漫画</button>
+  <button id="run-selection" class="secondary" type="button" disabled>用选中文字生成</button>
+  <h2 id="page-title"></h2>
+  <p id="scope"></p>
+  <p id="status" role="status"></p>
+  <p id="timing"></p>
+  <div id="images"></div>
+</main>
+<dialog id="viewer" aria-label="漫画预览">
+  <header>
+    <div class="zoom-controls" aria-label="图片缩放">
+      <button id="zoom-out" type="button" aria-label="缩小">−</button>
+      <button id="zoom-reset" type="button" aria-label="重置为适应宽度" title="重置为适应宽度">100%</button>
+      <button id="zoom-in" type="button" aria-label="放大">+</button>
+    </div>
+    <form method="dialog"><button type="submit">关闭</button></form>
+  </header>
+  <p class="zoom-hint">按住 Ctrl 或 ⌘ 滚动鼠标滚轮缩放</p>
+  <div id="viewer-scroll" class="viewer-scroll"><img id="viewer-image" alt="" referrerpolicy="no-referrer"></div>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</html>
